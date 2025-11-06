@@ -72,11 +72,13 @@
                     <flux:button class=" bg-blue-600! hover:bg-blue-500! text-white!"
                         wire:click="editSO({{ $order->id }})" size="sm" icon="pencil-square">Edit</flux:button>
                 </td>
-                @if ($order->supplier->order_type_id===6)
+                @if ($order->order_type_id===6 && $order->is_po_created !==1)
                 <td>
                     <flux:button icon='document-currency-euro' size='sm' variant='filled' href="{{ route('purchaseOrders', [$order->id, $order->supplier->id] )}}">PO
                     </flux:button>
                 </td>
+                @elseif ($order->order_type_id===6 && $order->is_po_created ==1)
+                <td>PO Created </td>
                 @endif
 
                 @if(

@@ -8,7 +8,7 @@ use Livewire\Component;
 class WorkingProfiles extends Component
 {
     public $title        = 'Work Profiles';
-    public $working_days = [];
+    public $working_days = [], $work_hours;
     public $entitlement  = '';
     public $name         = '';
     public $public_holiday;
@@ -29,6 +29,7 @@ class WorkingProfiles extends Component
             'entitlement'  => $this->entitlement,
             'working_days' => $this->working_days,
             'public_holiday' => $this->public_holiday,
+            'work_hours' =>$this->work_hours,
         ]);
         session()->flash('success', 'Profile created successfully');
         Flux::modal('working-profile')->close();
@@ -49,6 +50,7 @@ class WorkingProfiles extends Component
         $this->entitlement = $edit->entitlement;
         $this->working_days = $edit->working_days;
         $this->public_holiday = $edit->public_holiday;
+        $this->work_hours= $edit->work_hours;
         Flux::modal('working-profile')->show();   
     }
 
@@ -58,7 +60,8 @@ class WorkingProfiles extends Component
             'name'         => $this->name,
             'entitlement'  => $this->entitlement,
             'working_days' => $this->working_days,
-            'public_holiday' => $this->public_holiday
+            'public_holiday' => $this->public_holiday,
+            'work_hours' =>$this->work_hours,
         ]);
         session()->flash('success', 'Profile created successfully');
         Flux::modal('working-profile')->close();

@@ -94,7 +94,7 @@
                         {{ number_format($po->purchaseOrders->sum(fn($order) => $order->qty * $order->price), 2) }}
                     </td>
                     <td>{{ formatGeneralDate($po->created_at) }}</td>
-                    @if ($po->status === 0)
+                    @if ($po->status !== 3)
                     <td>
                         <flux:button class=" !bg-blue-800 !text-white hover:!bg-blue-700 rounded-md" size='sm' variant='filled' wire:click='edit({{ $po->id }})'>Edit</flux:button>
                     </td>

@@ -44,6 +44,8 @@ use App\Livewire\Settings\LeaveRequests;
 use App\Http\Controllers\PrintController;
 use App\Livewire\Pdf2image;
 use App\Livewire\PurchaseOrders;
+use App\Livewire\Attendance\TimeTracker;
+use App\Livewire\ListPOs;
 
 // Route::get('/', function () { return view('welcome'); })->name('home');
 Route::view('dashboard', 'dashboard')->middleware(['auth', 'verified'])->name('dashboard');
@@ -102,11 +104,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('leaveRequest', LeaveRequests::class)->name('leaveRequest');
     Route::get('holidays', Holidays::class)->name('holidays');
     Route::get('workprofile', WorkingProfiles::class)->name('workprofile');
-
     //purchase order
-
+    Route::get('po/{id}', [PrintController::class, 'download'])->name('po');
     Route::get('purchaseOrders/{supplierOrderId?}/{supplier_id?}', PurchaseOrders::class)->name('purchaseOrders');
-
+    Route::get('listPOs', ListPOs::class)->name('listPOs');
+    //timetracker
+    Route::get('timetracker',TimeTracker::class)->name('timetracker');
 });
 
 require __DIR__ . '/auth.php';
@@ -118,5 +121,5 @@ require __DIR__ . '/auth.php';
     Route::get('importWareHouse', [EtlController::class, 'whareHouseSync']);
     Route::get('download',DownladBackup::class)->name('download');
     
-Route::get('po/{id}', [PrintController::class, 'download'])->name('po');
+
 //Route::get('convert', Pdf2image::class);

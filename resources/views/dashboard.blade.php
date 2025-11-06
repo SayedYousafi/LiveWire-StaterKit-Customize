@@ -23,6 +23,7 @@
         </div>
     </div> --}}
     <livewire:dashboard-stats />
+    <livewire:attendance.time-tracker/>
     {{-- <livewire:weekly-orders-chart /> --}}
     {{-- <livewire:daily-orders-chart /> --}}
 

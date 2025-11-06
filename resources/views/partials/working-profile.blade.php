@@ -16,6 +16,8 @@
             <flux:checkbox value="Saturday" label='Saturday' />
             <flux:checkbox value="Sunday" label='Sunday' />
         </flux:checkbox.group>
+
+         <flux:input wire:model='work_hours' label="Working hours weekly:" placeholder="Working hours weekly" />
         <div>
             <flux:select size='sm' wire:model="public_holiday" label="Public Holiday" placeholder="Choose public holiday...">
                 <flux:select.option>Germany</flux:select.option>

@@ -20,7 +20,8 @@
                 <th>Profile name</th>
                 <th>Public Holiday</th>
                 <th>Leave entitlement</th>
-                <th >Working days</th>
+                <th>Working days</th>
+                <th>Weekly Working hours</th>
                 <th colspan="2">Actions</th>
             </tr>
         </thead>
@@ -33,12 +34,15 @@
                 <td>{{ $profile->entitlement }}</td>
                 <td>
                     @foreach ($profile->working_days as $days )
-                    <li>
-                        {{ $days }}
-                    </li>
+                    <ul>
+                        <li>
+                            {{ $days }}
+                        </li>
+                    </ul>
+
                     @endforeach
                 </td>
-
+                <td>{{  $profile->work_hours}}</td>
                 <td>
                     <flux:button wire:confirm='Are you sure?' variant="danger" icon="minus-circle" wire:click="delete({{ $profile->id }})" size="sm">
                         Delete

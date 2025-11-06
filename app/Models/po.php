@@ -17,4 +17,16 @@ class po extends Model
     {
         return $this->belongsTo(Supplier::class, 'supplier_id');
     }
+
+        public static function scopeSearch($query, $value)
+    {
+        $query->where('desc', 'like', '%'.$value.'%')
+            ->orWhere('soid', 'like', '%'.$value.'%')
+            ->orWhere('comment2', 'like', '%'.$value.'%')
+            ->orWhere('comment3', 'like', '%'.$value.'%')
+            ->orWhere('comment1', 'like', '%'.$value.'%')
+            ->orWhere('comment4', 'like', '%'.$value.'%')
+            ->orWhere('comment5', 'like', '%'.$value.'%');
+    }
+
 }

@@ -137,14 +137,7 @@
             @else
             <td> Finished</td>
             @endif
-            @if ($order_state=='SO' && $itemOrder->is_po=='Yes')
-            <td>
-                <flux:button wire:click="purchaseOrder('{{$itemOrder->master_id}}')" size='sm' icon='speaker-wave'
-                    class="bg-amber-500! hover:bg-amber-400! text-white!">
-                    PO
-                </flux:button>
-            </td>
-            @endif
+
             @if ($order_state=='SO')
             <td>
                 <flux:button wire:click="openDetails('{{$itemOrder->master_id}}')" size='sm' icon='currency-euro'

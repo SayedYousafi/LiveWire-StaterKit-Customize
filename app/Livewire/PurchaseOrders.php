@@ -2,9 +2,11 @@
 namespace App\Livewire;
 
 use App\Models\po;
-use App\Models\PurchaseOrder;
-use App\Services\OrderItemService;
 use Livewire\Component;
+use App\Models\Supplier;
+use App\Models\PurchaseOrder;
+use App\Models\Supplier_order;
+use App\Services\OrderItemService;
 
 class PurchaseOrders extends Component
 {
@@ -26,12 +28,14 @@ class PurchaseOrders extends Component
 
     public function render()
     {
+        
         if (! $this->editor) {
             $this->orderedItems = $this->orderItemService->getItemOrders($this->supplierOrderId)
                 ->get();
         }
 
-        $this->supplier_id = $this->orderedItems->first()->SUPPID ?? null;
+        // $thisSupplierId = $this->orderedItems->first()->SUPPID ?? null;
+        // dd($this->supplier_id, $thisSupplierId);
         $this->pos = $this->supplier_id ? po::with('supplier', 'purchaseOrders')->where('supplier_id', $this->supplier_id)->latest()->get() : collect();
 
         $getPOS = $this->pos->first();
@@ -64,6 +68,7 @@ class PurchaseOrders extends Component
 
         $po = po::updateOrCreate(['id' => $this->editor], [
             'supplier_id' => $this->supplier_id,
+            'soid' => $this->supplierOrderId,
             'desc'        => $this->desc,
             'comment1'    => $this->comment1,
             'comment2'    => $this->comment2,
@@ -71,6 +76,7 @@ class PurchaseOrders extends Component
             'comment4'    => $this->comment4,
             'comment5'    => $this->comment5,
             'comment6'    => $this->comment6,
+            'status'      => 2,
         ]);
 
         // Delete existing PurchaseOrders for this PO to avoid duplicates
@@ -103,6 +109,7 @@ class PurchaseOrders extends Component
             ->get();
 
         session()->flash('success', $isUpdate ? 'Purchase order updated successfully!' : 'Purchase orders created successfully!');
+        $this->setSupplierOrderStatusToCreatedPO();
     }
 
     public function edit($id)
@@ -152,9 +159,21 @@ class PurchaseOrders extends Component
     {
         $close = po::findOrFail($id);
         $close->update([
-            'status' => 1,
+            // 0 = open, 1 = created, 2 = closed, 3 = updated
+            'status' => 3,
         ]);
 
         session()->flash('success', 'PO closed successfully');
+    }
+
+    public function setSupplierOrderStatusToCreatedPO()
+    {
+        Supplier_Order::where('id', $this->supplierOrderId)->update([
+            'is_po_created' => 1,
+        ]);
+
+        // PO::where('soid', $this->supplierOrderId)->update([
+        //     'is_po_created' => 1,
+        // ]);
     }
 }

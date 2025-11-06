@@ -49,6 +49,7 @@ class Tarics extends Component
             'code' => 'required',
         ]);
         $done = Taric::create([
+            'code' => $this->code,
             'name_en' => $this->name_en,
             'name_de' => $this->name_de,
             'name_cn' => $this->name_cn,
@@ -91,6 +92,7 @@ class Tarics extends Component
             'code' => 'required',
         ]);
         $done = Taric::where('id', $this->taricId)->update([
+            'code' => $this->code,
             'name_en' => $this->name_en,
             'name_cn' => $this->name_cn,
             'name_de' => $this->name_de,

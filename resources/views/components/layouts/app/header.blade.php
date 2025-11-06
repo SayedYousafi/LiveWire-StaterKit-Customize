@@ -36,6 +36,9 @@
                     <flux:navmenu.item href="{{ route('so') }}" icon="building-storefront" wire:navigate>Suppliers
                         order</flux:navmenu.item>
                     <flux:navmenu.separator />
+                    <flux:navmenu.item href="{{ route('listPOs') }}" icon="scale" wire:navigate>Purchase
+                        order</flux:navmenu.item>
+                    <flux:navmenu.separator />
                     <flux:navmenu.item href="{{ route('orders') }}" icon="clipboard-document-list" wire:navigate>List
                         orders</flux:navmenu.item>
                     <flux:navmenu.separator />

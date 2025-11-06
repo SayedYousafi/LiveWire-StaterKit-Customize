@@ -48,10 +48,10 @@
                 </div>
                 <div class="space-y-2 mt-2">
                     <a href="{{ route('workprofile') }}" class="text-blue-600 hover:underline flex items-center gap-2">
-                        <i data-lucide="settings" class="w-4 h-4"></i> Work profiles 
+                        <i data-lucide="settings" class="w-4 h-4"></i> Work profiles
                     </a>
                     <a href="{{ route('holidays') }}" class="text-blue-600 hover:underline flex items-center gap-2">
-                        <i data-lucide="sailboat" class="w-4 h-4"></i>Public Holidays 
+                        <i data-lucide="sailboat" class="w-4 h-4"></i>Public Holidays
                     </a>
                     <a href="{{ route('leaves') }}" class="text-blue-600 hover:underline flex items-center gap-2">
                         <i data-lucide="tent-tree" class="w-4 h-4"></i> Users leave requests
@@ -98,6 +98,10 @@
             <fieldset class="border border-gray-300 rounded-xl p-4">
                 <legend class="text-lg font-semibold text-gray-700 px-2">Downloads</legend>
                 <div class="space-y-2 mt-2">
+                    <a href="{{ url('listPOs') }}"
+                        class="text-blue-600 hover:underline flex items-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i> Download Purchase Orders
+                    </a>
                     <a href="{{ url('downloadStockQty') }}"
                         class="text-blue-600 hover:underline flex items-center gap-2">
                         <i data-lucide="download" class="w-4 h-4"></i> Download warehouse stockQty
@@ -112,12 +116,15 @@
             <fieldset class="border border-gray-300 rounded-xl p-4">
                 <legend class="text-lg font-semibold text-gray-700 px-2">Others</legend>
                 <div class="space-y-2 mt-2">
+                    <a href="{{ route('timetracker') }}" class="text-blue-600 hover:underline flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4"></i> Time Tracker
+                    </a>
                     @if ($countOld != 0)
                     <form action="{{ url('oldOrders') }}" method="POST" class="flex flex-col gap-1">
                         @csrf
                         <input type="hidden" name="orderNos" value="{{ json_encode($orderNos) }}">
                         <button class="text-red-600 hover:underline flex items-center gap-2" type="submit">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i> Remove MIS old order 1 year
+                            <i data-lucide="trash-2" class="w-4 h-4"></i> Remove MIS orders older than 1 year
                             <span class="bg-red-100 text-red-700 px-2 py-0.5 rounded-full text-sm font-semibold">
                                 {{ $countOld }}
                             </span>

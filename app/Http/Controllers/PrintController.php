@@ -164,7 +164,8 @@ class PrintController extends Controller
     
     ]);
         $pdf       = Pdf::loadView('livewire.purchase-order-pic-pdf', ['po' => $po]);
-        $file_name = "PO-$po->id.pdf";
+        $y = date('y');
+        $file_name = "PO{$y}0{$po->id}.pdf";
 
         // Save the main PO PDF to a temporary file
         $tempMainPdfPath = storage_path('app/public/temp_main_po.pdf');
